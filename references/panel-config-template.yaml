@@ -1,0 +1,69 @@
+# Copy and adapt per panel. Keep this file as a schema/template, not as final data.
+panel: example-panel
+date: "YYYY-MM-DD"
+root: "D:/path/to/data"
+flowjo_cli: "C:/Program Files/FlowJo/FlowJo_v10_CL.exe"
+
+analysis_units:
+  - name: spleen
+    include_regex: "^[A-Z]+-S-"
+    workspace: "workspace/example_spleen.wsp"
+  - name: lymph_node
+    include_regex: "^[A-Z]+-L-"
+    workspace: "workspace/example_lymph_node.wsp"
+
+groups:
+  A-S:
+    regex: "^(?:1640-|OVA-)?A-S-"
+  B-S:
+    regex: "^B-S-"
+  Blank-S:
+    regex: "^Blank-S-"
+  E-S:
+    regex: "^E-S-"
+  F-S:
+    regex: "^F-S-"
+
+compensation_controls:
+  unstained:
+    regex: "^(Blank|Unstained)"
+  FITC:
+    regex: "FITC|Fitc"
+    channel: "BL1-A"
+  PE:
+    regex: "(^|-)PE($|-)"
+    channel: "BL2-A"
+  PE-CY7:
+    regex: "PE[-_ ]?CY7|PE[-_ ]?Cy7"
+    channel: "BL4-A"
+  APC:
+    regex: "(^|-)APC($|-)"
+    channel: "RL1-A"
+  APC-CY7:
+    regex: "APC[-_ ]?CY7|APC[-_ ]?Cy7"
+    channel: "RL3-A"
+
+compensation_policy:
+  source: "single_stain"   # single_stain | existing_wsp | embedded_fcs | user_matrix
+  ignore_channels: []
+  require_user_confirmation: true
+
+gating:
+  template_source: "user_reviewed_wsp"  # user_reviewed_wsp | representative_sample | automatic_candidate
+  representative_sample: ""
+  gates_in_order:
+    - name: "Lymphocytes"
+      plot: "FSC-A x SSC-A"
+    - name: "Single Cells"
+      plot: "FSC-A x FSC-H"
+    - name: "Live"
+      plot: "FVS x SSC-A"
+
+exports:
+  audit_pdf: true
+  audit_tiff: false
+  excel: true
+  paper_figures: true
+  metrics:
+    - count
+    - percent_of_parent

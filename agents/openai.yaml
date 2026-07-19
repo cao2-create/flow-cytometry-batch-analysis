@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flow Cytometry Batch Analysis"
+  short_description: "Semi-automated FlowJo/FlowKit cytometry workflow"
+  default_prompt: "Use $flow-cytometry-batch-analysis to prepare, QC, gate, and export a batch flow cytometry analysis."
